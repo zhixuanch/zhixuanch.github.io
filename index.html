@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal website of ZhixuanChen">
+    <meta name="description" content="Personal website of ZhixuanChen（陈至轩）">
     <meta name="theme-color" content="#0b0a10">
-    <title>ZhixuanChen</title>
+    <title>ZhixuanChen（陈至轩）</title>
     <script>
         (function () {
             var stored = null;
@@ -20,6 +20,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "ZhixuanChen",
+        "alternateName": "陈至轩",
         "url": "https://github.com/zhixuanch",
         "email": "mailto:zhixuan-chen@outlook.com",
         "sameAs": [
@@ -62,10 +63,15 @@
             box-sizing: border-box;
         }
 
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
         body {
             background: var(--bg);
             color: var(--text);
-            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Cascadia Mono', 'Segoe UI Mono', 'Roboto Mono', 'Droid Sans Mono', 'Liberation Mono', 'Courier New', monospace;
             font-size: 14px;
             line-height: 1.6;
             padding: 20px;
@@ -128,6 +134,11 @@
         .output {
             color: var(--text-dim);
             margin: 10px 0 0;
+            overflow-wrap: anywhere;
+        }
+
+        .cjk {
+            font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
         }
 
         .section {
@@ -157,6 +168,7 @@
             text-decoration: underline;
             text-underline-offset: 2px;
             transition: color 0.15s ease;
+            overflow-wrap: anywhere;
         }
 
         .link:hover {
@@ -165,7 +177,9 @@
         }
 
         .cursor {
-            color: var(--accent);
+            width: 0.6em;
+            height: 1.1em;
+            background: var(--accent);
             animation: blink 1s infinite;
         }
 
@@ -177,11 +191,25 @@
         @media (max-width: 768px) {
             body {
                 padding: 10px;
-                font-size: 12px;
+                font-size: 13px;
+                line-height: 1.65;
             }
 
             .terminal {
-                padding: 15px;
+                padding: 14px;
+            }
+
+            .theme-toggle {
+                min-height: 40px;
+                margin-bottom: 20px;
+            }
+
+            .section {
+                margin: 26px 0;
+            }
+
+            .section-title {
+                font-size: 16px;
             }
         }
 
@@ -212,7 +240,7 @@
             <div class="prompt">$</div>
             <div class="command">whoami</div>
             <div class="output">
-                ZhixuanChen
+                ZhixuanChen<span class="cjk" lang="zh-CN">（陈至轩）</span>
             </div>
         </section>
 
@@ -221,7 +249,7 @@
             <div class="command">cat ~/.profile</div>
             <div class="output">
                 <h2 class="section-title">About</h2>
-                <p>I enjoy learning all kinds of things, and I'm always happy to connect and exchange ideas with you.</p>
+                <p>I enjoy learning all kinds of things, and I'm always happy to connect and exchange ideas with you. :)</p>
             </div>
         </section>
 
@@ -237,7 +265,7 @@
 
         <footer class="section">
             <div class="prompt">$</div>
-            <div class="cursor" aria-hidden="true">█</div>
+            <div class="cursor" aria-hidden="true"></div>
         </footer>
     </main>
     <script>
@@ -264,8 +292,5 @@
             });
         })();
     </script>
-</body>
-</html>
-
 </body>
 </html>
