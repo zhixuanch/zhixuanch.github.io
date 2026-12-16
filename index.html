@@ -3,19 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Your Name Here - Terminal Developer &amp; Open Source Contributor">
+    <meta name="description" content="Personal website of ZhixuanChen">
     <meta name="theme-color" content="#0b0a10">
-    <title>Your Name Here - Terminal Developer</title>
+    <title>ZhixuanChen</title>
+    <script>
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (e) {}
+            var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+            var theme = (stored === 'light' || stored === 'dark') ? stored : (prefersLight ? 'light' : 'dark');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Person",
-        "name": "Your Name Here",
-        "jobTitle": "Terminal Developer",
-        "description": "Terminal Developer &amp; Open Source Contributor",
+        "name": "ZhixuanChen",
+        "url": "https://github.com/zhixuanch",
+        "email": "mailto:zhixuan-chen@outlook.com",
         "sameAs": [
-            "https://github.com/Your GitHub Username",
-            "https://www.linkedin.com/in/Your LinkedIn Username"
+            "https://github.com/zhixuanch"
         ]
     }
     </script>
@@ -23,19 +31,37 @@
         :root {
             --bg: #0b0a10;
             --panel: #0e0c14;
-            --panel-raised: #13111b;
             --border: #2a2436;
             --accent: #a78bfa;
-            --accent-soft: #c4b5fd;
             --text: #ece9f5;
             --text-dim: #ddd6e8;
             --muted: #9a94ab;
+            --link: #c4b5fd;
+            --link-hover: #a78bfa;
+            --selection-text: #0b0a10;
+            color-scheme: dark;
         }
+
+        :root[data-theme="light"] {
+            --bg: #f6f4fb;
+            --panel: #ffffff;
+            --border: #d9d2e8;
+            --accent: #6d4bc4;
+            --text: #1f1a2b;
+            --text-dim: #2e2940;
+            --muted: #6f6a80;
+            --link: #5b3bb0;
+            --link-hover: #3f2a85;
+            --selection-text: #ffffff;
+            color-scheme: light;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
             background: var(--bg);
             color: var(--text);
@@ -45,35 +71,73 @@
             padding: 20px;
             max-width: 1200px;
             margin: 0 auto;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
+
         ::selection {
             background: var(--accent);
-            color: var(--bg);
+            color: var(--selection-text);
         }
+
         .terminal {
             background: var(--panel);
             border: 1px solid var(--border);
             border-radius: 4px;
             padding: 20px;
             margin-bottom: 20px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            padding: 6px 10px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            font: inherit;
+            color: var(--text);
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .theme-name {
+            color: var(--link);
+        }
+
         .prompt {
             color: var(--accent);
             font-weight: bold;
         }
+
         .command {
             color: var(--text);
         }
+
         .output {
             color: var(--text-dim);
             margin: 10px 0 0;
         }
+
         .section {
             margin: 32px 0;
         }
-        .section:first-child {
+
+        .section:first-of-type {
             margin-top: 0;
         }
+
         .section-title {
             color: var(--accent);
             font-size: 18px;
@@ -81,76 +145,127 @@
             margin-bottom: 15px;
             border-bottom: 1px solid var(--border);
             padding-bottom: 5px;
+            transition: border-color 0.2s ease, color 0.2s ease;
         }
+
         .output p + p {
             margin-top: 10px;
         }
+
         .link {
-            color: var(--accent-soft);
+            color: var(--link);
             text-decoration: underline;
             text-underline-offset: 2px;
+            transition: color 0.15s ease;
         }
+
         .link:hover {
             text-decoration: none;
-            color: var(--accent);
+            color: var(--link-hover);
         }
+
         .cursor {
             color: var(--accent);
             animation: blink 1s infinite;
         }
+
         @keyframes blink {
             0%, 50% { opacity: 1; }
             51%, 100% { opacity: 0; }
         }
+
         @media (max-width: 768px) {
             body {
                 padding: 10px;
                 font-size: 12px;
             }
+
             .terminal {
                 padding: 15px;
             }
         }
+
         @media (prefers-reduced-motion: reduce) {
             .cursor {
                 animation: none;
+            }
+
+            body,
+            .terminal,
+            .section-title,
+            .link,
+            .theme-toggle {
+                transition: none;
             }
         }
     </style>
 </head>
 <body>
     <main class="terminal">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">
+            <span class="prompt">$</span>
+            <span class="command">theme</span>
+            <span class="theme-name" id="theme-name">dark</span>
+        </button>
+
         <section class="section">
             <div class="prompt">$</div>
             <div class="command">whoami</div>
             <div class="output">
-                Your Name Here<br>
-                Terminal Developer &amp; Open Source Contributor<br>
-                Building tools in Go, Rust, and Python
+                ZhixuanChen
             </div>
         </section>
+
         <section class="section">
             <div class="prompt">$</div>
             <div class="command">cat ~/.profile</div>
             <div class="output">
                 <h2 class="section-title">About</h2>
-                <p>I'm a developer passionate about building innovative solutions and creating meaningful applications. My focus is on developing software that makes a positive impact.</p>
-                <p>When I'm not coding, you'll find me exploring new technologies, contributing to open source projects, and sharing knowledge with the developer community.</p>
+                <p>I enjoy learning all kinds of things, and I'm always happy to connect and exchange ideas with you.</p>
             </div>
         </section>
+
         <section class="section">
             <div class="prompt">$</div>
             <div class="command">cat ~/.contacts</div>
             <div class="output">
                 <h2 class="section-title">Contact</h2>
-                <p>GitHub: <a href="https://github.com/Your GitHub Username" class="link" target="_blank" rel="noopener noreferrer">github.com/Your GitHub Username</a></p>
-                <p>LinkedIn: <a href="https://www.linkedin.com/in/Your LinkedIn Username" class="link" target="_blank" rel="noopener noreferrer">linkedin.com/in/Your LinkedIn Username</a></p>
+                <p>GitHub: <a href="https://github.com/zhixuanch" class="link" target="_blank" rel="noopener noreferrer">github.com/zhixuanch</a></p>
+                <p>Email: <a href="mailto:zhixuan-chen@outlook.com" class="link">zhixuan-chen@outlook.com</a></p>
             </div>
         </section>
+
         <footer class="section">
             <div class="prompt">$</div>
             <div class="cursor" aria-hidden="true">█</div>
         </footer>
     </main>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var button = document.getElementById('theme-toggle');
+            var name = document.getElementById('theme-name');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            var colors = { dark: '#0b0a10', light: '#f6f4fb' };
+
+            function render() {
+                var theme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+                name.textContent = theme;
+                if (meta) meta.setAttribute('content', colors[theme]);
+            }
+
+            render();
+
+            button.addEventListener('click', function () {
+                var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                root.setAttribute('data-theme', next);
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                render();
+            });
+        })();
+    </script>
+</body>
+</html>
+
 </body>
 </html>
