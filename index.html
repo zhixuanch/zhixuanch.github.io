@@ -1,362 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zhixuan Chen — about me and current interests.">
-  <meta name="color-scheme" content="light dark">
-  <title>Zhixuan Chen</title>
-
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='white'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Verdana' font-size='23' fill='%231772d0'%3EZ%3C/text%3E%3C/svg%3E">
-
-  <script>
-    (() => {
-      let savedTheme;
-      try {
-        savedTheme = localStorage.getItem("zhixuan-theme");
-      } catch (_) {}
-
-      document.documentElement.dataset.theme =
-        savedTheme === "light" || savedTheme === "dark"
-          ? savedTheme
-          : window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-    })();
-  </script>
-
-  <style>
-    :root {
-      color-scheme: light;
-      --background: #fff;
-      --text: #111;
-      --link: #1772d0;
-      --hover: #f09228;
-      --rule: rgba(0, 0, 0, .75);
-      --placeholder: #eee;
-      --muted: #666;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your Name Here - Terminal Developer &amp; Open Source Contributor">
+    <meta name="theme-color" content="#0b0a10">
+    <title>Your Name Here - Terminal Developer</title>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Your Name Here",
+        "jobTitle": "Terminal Developer",
+        "description": "Terminal Developer &amp; Open Source Contributor",
+        "sameAs": [
+            "https://github.com/Your GitHub Username",
+            "https://www.linkedin.com/in/Your LinkedIn Username"
+        ]
     }
-
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --background: #181818;
-      --text: #e8e8e8;
-      --link: #78b7f7;
-      --hover: #f4ad59;
-      --rule: rgba(255, 255, 255, .6);
-      --placeholder: #282828;
-      --muted: #aaa;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.55;
-    }
-
-    main {
-      width: 900px;
-      max-width: 100%;
-      margin: 0 auto;
-      padding: 20px 40px 55px;
-    }
-
-    .theme-switch {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 10px;
-      font-size: 14px;
-    }
-
-    .theme-switch button {
-      border: 0;
-      padding: 4px 2px;
-      background: none;
-      color: var(--link);
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .theme-switch button[aria-pressed="true"] {
-      color: var(--text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .theme-switch span {
-      color: var(--muted);
-    }
-
-    a {
-      color: var(--link);
-      text-decoration: none;
-    }
-
-    a:focus,
-    a:hover,
-    .theme-switch button:hover {
-      color: var(--hover);
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--link);
-      outline-offset: 4px;
-    }
-
-    h1 {
-      font-size: 38px;
-      font-weight: 400;
-      text-align: center;
-      line-height: 1.3;
-      margin: 10px 0 28px;
-    }
-
-    h2 {
-      font-size: 22px;
-      font-weight: 600;
-      margin: 20px 0 14px;
-    }
-
-    p {
-      margin: 0 0 16px;
-    }
-
-    strong {
-      font-weight: 600;
-    }
-
-    .introduction {
-      display: grid;
-      grid-template-columns: 30% 70%;
-      align-items: start;
-    }
-
-    .profile {
-      padding: 0 20px 0 0;
-    }
-
-    .photo-placeholder {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--placeholder);
-      color: var(--muted);
-      font-size: 14px;
-      border-radius: 15px;
-    }
-
-    .biography {
-      padding-left: 20px;
-      text-align: justify;
-    }
-
-    .biography h2 {
-      margin-top: 0;
-    }
-
-    .placeholder {
-      color: var(--muted);
-    }
-
-    hr {
-      border: 0;
-      height: 1px;
-      margin: 22px 0 24px;
-      background: linear-gradient(
-        to right,
-        transparent,
-        var(--rule),
-        transparent
-      );
-    }
-
-    .interests {
-      padding: 0 20px;
-    }
-
-    ul {
-      padding-left: 22px;
-      margin: 12px 0 0;
-    }
-
-    li {
-      padding-left: 2px;
-      margin: 0 0 14px;
-    }
-
-    @media (max-width: 600px) {
-      main {
-        padding: 16px 22px 40px;
-      }
-
-      h1 {
-        font-size: 34px;
-        margin: 14px 0 25px;
-      }
-
-      .introduction {
-        grid-template-columns: 1fr;
-      }
-
-      .profile {
-        padding: 0;
-        margin: 0 auto 24px;
-        width: 160px;
-      }
-
-      .biography {
-        padding-left: 0;
-        text-align: left;
-      }
-
-      .interests {
-        padding: 0;
-      }
-
-      h2 {
-        margin-top: 0;
-      }
-    }
-
-    @media print {
-      :root[data-theme="dark"] {
-        --background: #fff;
-        --text: #111;
-        --link: #1772d0;
-        --rule: rgba(0, 0, 0, .75);
-        --placeholder: #eee;
-        --muted: #666;
-      }
-
-      .theme-switch {
-        display: none;
-      }
-
-      main {
-        padding-top: 0;
-      }
-    }
-  </style>
+    </script>
+    <style>
+        :root {
+            --bg: #0b0a10;
+            --panel: #0e0c14;
+            --panel-raised: #13111b;
+            --border: #2a2436;
+            --accent: #a78bfa;
+            --accent-soft: #c4b5fd;
+            --text: #ece9f5;
+            --text-dim: #ddd6e8;
+            --muted: #9a94ab;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+        .terminal {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .prompt {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        .command {
+            color: var(--text);
+        }
+        .output {
+            color: var(--text-dim);
+            margin: 10px 0 0;
+        }
+        .section {
+            margin: 32px 0;
+        }
+        .section:first-child {
+            margin-top: 0;
+        }
+        .section-title {
+            color: var(--accent);
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 5px;
+        }
+        .output p + p {
+            margin-top: 10px;
+        }
+        .link {
+            color: var(--accent-soft);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .link:hover {
+            text-decoration: none;
+            color: var(--accent);
+        }
+        .cursor {
+            color: var(--accent);
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                font-size: 12px;
+            }
+            .terminal {
+                padding: 15px;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .cursor {
+                animation: none;
+            }
+        }
+    </style>
 </head>
-
 <body>
-  <main>
-    <div class="theme-switch" role="group" aria-label="Color theme">
-      <button type="button" data-set-theme="light" aria-pressed="false">
-        Light
-      </button>
-      <span aria-hidden="true">|</span>
-      <button type="button" data-set-theme="dark" aria-pressed="false">
-        Dark
-      </button>
-    </div>
-
-    <h1>Zhixuan Chen</h1>
-
-    <!-- Part 1: replace these paragraphs with your introduction. -->
-    <section class="introduction" aria-labelledby="about-heading">
-      <div class="profile">
-        <!-- Replace this placeholder with your portrait when ready. -->
-        <div
-          class="photo-placeholder"
-          role="img"
-          aria-label="Profile photo to be added"
-        >
-          Photo
-        </div>
-      </div>
-
-      <div class="biography">
-        <h2 id="about-heading">About me</h2>
-
-        <p>I am Zhixuan Chen.</p>
-
-        <p class="placeholder">
-          [Add a short introduction about your background and what you
-          currently do.]
-        </p>
-
-        <p class="placeholder">
-          [Add anything else you would like people to know about you.]
-        </p>
-      </div>
-    </section>
-
-    <hr>
-
-    <!-- Part 2: replace these items with your current interests. -->
-    <section class="interests" aria-labelledby="interests-heading">
-      <h2 id="interests-heading">Current interests</h2>
-
-      <ul>
-        <li class="placeholder">
-          [Something you are currently interested in, and why.]
-        </li>
-        <li class="placeholder">
-          [A question, idea, or topic you are exploring.]
-        </li>
-      </ul>
-    </section>
-  </main>
-
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const buttons = [
-        ...document.querySelectorAll("[data-set-theme]")
-      ];
-
-      function applyTheme(theme) {
-        root.dataset.theme = theme;
-
-        buttons.forEach(button => {
-          button.setAttribute(
-            "aria-pressed",
-            String(button.dataset.setTheme === theme)
-          );
-        });
-      }
-
-      applyTheme(root.dataset.theme);
-
-      buttons.forEach(button => {
-        button.addEventListener("click", () => {
-          const theme = button.dataset.setTheme;
-          applyTheme(theme);
-
-          try {
-            localStorage.setItem("zhixuan-theme", theme);
-          } catch (_) {}
-        });
-      });
-
-      window.matchMedia("(prefers-color-scheme: dark)")
-        .addEventListener("change", event => {
-          let savedTheme;
-
-          try {
-            savedTheme = localStorage.getItem("zhixuan-theme");
-          } catch (_) {}
-
-          if (savedTheme !== "light" && savedTheme !== "dark") {
-            applyTheme(event.matches ? "dark" : "light");
-          }
-        });
-    })();
-  </script>
+    <main class="terminal">
+        <section class="section">
+            <div class="prompt">$</div>
+            <div class="command">whoami</div>
+            <div class="output">
+                Your Name Here<br>
+                Terminal Developer &amp; Open Source Contributor<br>
+                Building tools in Go, Rust, and Python
+            </div>
+        </section>
+        <section class="section">
+            <div class="prompt">$</div>
+            <div class="command">cat ~/.profile</div>
+            <div class="output">
+                <h2 class="section-title">About</h2>
+                <p>I'm a developer passionate about building innovative solutions and creating meaningful applications. My focus is on developing software that makes a positive impact.</p>
+                <p>When I'm not coding, you'll find me exploring new technologies, contributing to open source projects, and sharing knowledge with the developer community.</p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="prompt">$</div>
+            <div class="command">cat ~/.contacts</div>
+            <div class="output">
+                <h2 class="section-title">Contact</h2>
+                <p>GitHub: <a href="https://github.com/Your GitHub Username" class="link" target="_blank" rel="noopener noreferrer">github.com/Your GitHub Username</a></p>
+                <p>LinkedIn: <a href="https://www.linkedin.com/in/Your LinkedIn Username" class="link" target="_blank" rel="noopener noreferrer">linkedin.com/in/Your LinkedIn Username</a></p>
+            </div>
+        </section>
+        <footer class="section">
+            <div class="prompt">$</div>
+            <div class="cursor" aria-hidden="true">█</div>
+        </footer>
+    </main>
 </body>
 </html>
